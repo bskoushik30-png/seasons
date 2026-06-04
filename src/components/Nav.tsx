@@ -1,6 +1,9 @@
 import { motion, useScroll, useTransform } from "motion/react";
 import { Link } from "@tanstack/react-router";
 import { BrandLogo } from "./BrandLogo";
+import { Sheet, SheetContent, SheetTrigger } from "./ui/sheet";
+import { Menu } from "lucide-react";
+import { useState } from "react";
 
 const links = [
   { label: "Services", to: "/services" as const },
@@ -14,6 +17,7 @@ export function Nav() {
   const { scrollY } = useScroll();
   const top = useTransform(scrollY, [0, 100], [24, 12]);
   const width = useTransform(scrollY, [0, 100], ["94%", "88%"]);
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
     <motion.header
@@ -44,6 +48,39 @@ export function Nav() {
         >
           Book consultation
         </Link>
+
+        {/* Mobile Menu */}
+        <Sheet open={isOpen} onOpenChange={setIsOpen}>
+          <SheetTrigger asChild className="lg:hidden">
+            <button className="p-2 text-foreground hover:bg-white/10 rounded-full transition-colors">
+              <Menu className="w-5 h-5" />
+            </button>
+          </SheetTrigger>
+          <SheetContent side="right" className="w-80">
+            <div className="flex flex-col gap-6 mt-8">
+              <nav className="flex flex-col gap-2">
+                {links.map((l) => (
+                  <Link
+                    key={l.to}
+                    to={l.to}
+                    onClick={() => setIsOpen(false)}
+                    activeProps={{ className: "px-4 py-3 rounded-lg text-foreground bg-primary/10" }}
+                    inactiveProps={{ className: "px-4 py-3 rounded-lg text-foreground/75 hover:text-foreground hover:bg-white/5 transition-colors" }}
+                  >
+                    {l.label}
+                  </Link>
+                ))}
+              </nav>
+              <Link
+                to="/contact"
+                onClick={() => setIsOpen(false)}
+                className="relative flex shrink-0 items-center justify-center gap-2 rounded-full bg-primary/90 hover:bg-primary text-primary-foreground px-5 py-2.5 text-sm font-medium transition-all"
+              >
+                Book consultation
+              </Link>
+            </div>
+          </SheetContent>
+        </Sheet>
       </div>
     </motion.header>
   );
