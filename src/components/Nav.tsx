@@ -24,12 +24,12 @@ export function Nav() {
       style={{ top, width }}
       className="fixed left-1/2 -translate-x-1/2 z-50 max-w-7xl"
     >
-      <div className="glass-nav rounded-full px-4 py-2.5 sm:px-6 sm:py-3 flex items-center justify-between gap-4 overflow-hidden">
+      <div className="glass-nav rounded-full px-4 py-2.5 sm:px-6 sm:py-3 flex items-center justify-between gap-2">
         <Link to="/" className="flex min-w-0 shrink-0 items-center group">
           <BrandLogo compact />
         </Link>
 
-        <nav className="hidden lg:flex items-center justify-center gap-1 text-sm">
+        <nav className="hidden lg:flex items-center justify-center gap-1 text-sm flex-1">
           {links.map((l) => (
             <Link
               key={l.to}
@@ -52,7 +52,7 @@ export function Nav() {
         {/* Mobile Menu */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild className="lg:hidden">
-            <button className="p-2 text-foreground hover:bg-white/10 rounded-full transition-colors">
+            <button className="shrink-0 p-2 text-white bg-white/15 hover:bg-white/25 rounded-full transition-colors flex items-center justify-center">
               <Menu className="w-5 h-5" />
             </button>
           </SheetTrigger>
